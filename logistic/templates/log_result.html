@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>BMI Classification Result</title>
+    <style>
+        body {
+            background-color: #00000e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .card {
+            background-color: #00008b;
+            color: white;
+            font-size: larger;
+        }
+        .btn-custom {
+            background-color: yellowgreen;
+            border: none;
+            font-size: larger;
+        }
+        .btn-custom:hover {
+            background-color: green;
+        }
+        .classified_bmi {
+            font-size: x-large;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card text-center shadow-lg p-3 mt-5 rounded" style="width: 22rem;">
+        <div class="card-body">
+            <h2 class="card-title">Classified BMI</h2>
+            <p class="card-text">The classified BMI is: <br><strong class="classified_bmi">{{ classified_bmi }}</strong></p>
+            <a href="{% url 'logistic' %}" class="btn btn-custom text-white">Make another classification</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies (Optional for dynamic Bootstrap components) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

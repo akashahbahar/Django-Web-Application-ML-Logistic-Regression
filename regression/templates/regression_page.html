@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Car Price Prediction Form</title>
+    <style>
+        body {
+            background-color: #0a0612;
+            height: 110vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            box-sizing: border-box;
+            font-size: larger;
+        }
+        .card {
+            background-color: #673ab7;
+            color: white;
+            width: 80rem; /* Wider form for landscape orientation */
+            height: 45rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .card-header {
+            text-align: center;
+            font-size: x-large;
+        }
+        .form-group {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            width: 30%; /* Label width */
+        }
+        .form-group input {
+            width: 65%; /* Input width */
+        }
+        .btn-custom {
+            background-color: orangered;
+            border: none;
+            font-size: larger;
+        }
+        .btn-custom:hover {
+            background-color: orange;
+        }
+        .btn-back {
+            background-color: darkslategray;
+            font-size: larger;
+        }
+        .btn-back:hover {
+            background-color: slategray;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card shadow-lg p-3 rounded">
+        <div class="card-header">
+            Predict Car Price
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{% url 'regression' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="feature1">Car Length (inches):</label>
+                    <input type="number" class="form-control" name="feature1" id="feature1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="feature2">Car Width (inches):</label>
+                    <input type="number" class="form-control" name="feature2" id="feature2" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="feature3">Curb Weight (lbs):</label>
+                    <input type="number" class="form-control" name="feature3" id="feature3" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="feature4">Engine Size (cc):</label>
+                    <input type="number" class="form-control" name="feature4" id="feature4" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="feature5">Bore Ratio:</label>
+                    <input type="number" class="form-control" name="feature5" id="feature5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="feature6">Horse Power (hp):</label>
+                    <input type="number" class="form-control" name="feature6" id="feature6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="feature7">City mpg (miles per gallon):</label>
+                    <input type="number" class="form-control" name="feature7" id="feature7" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="feature8">Highway mpg (miles per gallon):</label>
+                    <input type="number" class="form-control" name="feature8" id="feature8" required>
+                </div>
+
+                <button type="submit" class="btn btn-custom btn-block text-white">Predict Price</button>
+            </form>
+            <!-- Back to Home Button -->
+            <a href="/" class="btn btn-back btn-block text-white mt-4">Back to Home</a>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies (Optional for dynamic Bootstrap components) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

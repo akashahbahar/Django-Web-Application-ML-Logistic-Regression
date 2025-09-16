@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Car Price Prediction Result</title>
+    <style>
+        body {
+            background-color: #0a0612;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            font-size: larger;
+        }
+        .card {
+            background-color: #673ab7;
+            color: white;
+        }
+        .btn-custom {
+            background-color: orangered;
+            border: none;
+            font-size: large;
+        }
+        .btn-custom:hover {
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card text-center shadow-lg p-3 mb-5 rounded" style="width: 22rem;">
+        <div class="card-body">
+            <h2 class="card-title">Predicted Car Price</h2>
+            <p class="card-text">The predicted price is: <strong>{{ predicted_price }} $</strong></p>
+            <a href="{% url 'regression' %}" class="btn btn-custom text-white">Make another prediction</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies (Optional for dynamic Bootstrap components) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
